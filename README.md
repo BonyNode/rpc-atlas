@@ -60,6 +60,8 @@ gno test ./p/atlasscore ./r/atlas
 ## Deployment
 
 - Network: Gno testnet `onyx-1`.
+- Realm: `gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/atlas`, page: https://onyx.testnets.gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/atlas
+- Scoring package: `gno.land/p/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/atlasscore`.
 - Test copy, used during development: `gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/t1/atlas`.
 
 ## License
