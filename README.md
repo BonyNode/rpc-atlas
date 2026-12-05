@@ -51,7 +51,7 @@ Run it every 15–20 minutes, for example from cron or a systemd timer. A probe 
 
 ## Tests
 
-The tests were written and run with Gno v1.8.0-rc.1 tooling. onyx-1 itself runs v1.8.1-rc.1.
+The tests pass with Gno v1.8.0-rc.1 and v1.8.1-rc.1 tooling. onyx-1 runs v1.8.1-rc.1.
 
 ```sh
 gno test ./p/atlasscore ./r/atlas
