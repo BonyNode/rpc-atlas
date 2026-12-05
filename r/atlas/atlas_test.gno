@@ -240,6 +240,15 @@ func TestRender(cur realm, t *testing.T) {
 	uassert.True(t, strings.Contains(Render("e/abc"), "Unknown endpoint"))
 }
 
+func TestProbeTargets(cur realm, t *testing.T) {
+	resetState()
+	uassert.Equal(t, "", ProbeTargets())
+	testing.SetRealm(testing.NewUserRealm(alice))
+	Register(cross(cur), "onyx-1", "rpc", "https://a.example.org:443", "A label with spaces")
+	Register(cross(cur), "onyx-1", "ws", "wss://a.example.org/websocket", "")
+	uassert.Equal(t, "1 rpc onyx-1 https://a.example.org:443\n2 ws onyx-1 wss://a.example.org/websocket\n", ProbeTargets())
+}
+
 func TestIsActiveValidatorOperatorUnknown(t *testing.T) {
 	uassert.False(t, IsActiveValidatorOperator(alice))
 }

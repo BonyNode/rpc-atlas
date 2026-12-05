@@ -301,6 +301,18 @@ func LiveEndpoints(chainID, kind string) []string {
 	return out
 }
 
+// ProbeTargets lists every endpoint for probers, one per line:
+// "<id> <kind> <chainID> <url>", in id order. Fields never contain spaces.
+func ProbeTargets() string {
+	var b strings.Builder
+	endpoints.Iterate("", "", func(_ string, v any) bool {
+		e := v.(*Endpoint)
+		b.WriteString(strconv.Itoa(e.ID) + " " + e.Kind + " " + e.ChainID + " " + e.URL + "\n")
+		return false
+	})
+	return b.String()
+}
+
 // IsActiveValidatorOperator reports whether addr is the operator address of a
 // valoper profile whose current signing address is in the validator set.
 // A valoper profile alone proves nothing (registration is open to anyone);
