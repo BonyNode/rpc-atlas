@@ -7,7 +7,7 @@ An open, on-chain registry of public Gno endpoints (RPC, websocket, gnoweb, inde
 - **Anyone lists an endpoint**: `Register(chainID, kind, url, label)`. The lister's address is shown next to it. Only the lister can `Remove` it. Each address can list at most 20 endpoints.
 - **Validator badge.** ✅ next to a lister means the lister is the operator address of a profile in `r/gnops/valopers`, and that profile's signing address is in the current validator set (`r/sys/validators/v0`). A valoper profile alone is not enough, because anyone can register one.
 - **Anyone probes**: `Probe(id, height, latencyMs, ok)` or `ProbeBatch("id:height:latencyMs:ok;…")` for up to 50 endpoints in one transaction. Each prober has one slot per endpoint holding its latest observation, so storage does not grow over time.
-- **Verdicts** come from the pure package `p/…/atlasscore`, which has its own tests. Only fresh probes count: 600 blocks, about 37 minutes on onyx-1. A chain's reference height is the median height of its answering endpoints. The verdicts are:
+- **Verdicts** come from the pure package `p/…/atlasscore`, which has its own tests. Only fresh probes count: 2000 blocks, about 2 hours on onyx-1. A chain's reference height is the median height of its answering endpoints. The verdicts are:
   - 🟢 **live**: within 20 blocks of the reference height;
   - 🟡 **lagging**: answering, but further behind;
   - 🔴 **down**: most fresh probes failed;
@@ -47,7 +47,7 @@ python3 prober/atlas_prober.py --realm gno.land/r/<addr>/atlas --gnokey gnokey \
   --home <gnokey home> --key <key name> --password-file <file>
 ```
 
-Run it every 15–20 minutes, for example from cron or a systemd timer. A probe stays fresh for about 37 minutes, so this leaves room for one missed run. At current onyx-1 prices a batch costs about 0.005 GNOT plus 0.0035 GNOT per endpoint in fees. A prober's first probe of an endpoint also pays a storage deposit of about 0.16 GNOT.
+Run it once an hour, for example from cron or a systemd timer. A probe stays fresh for about 2 hours, so this leaves room for one missed run. At current onyx-1 prices a batch costs about 0.005 GNOT plus 0.0035 GNOT per endpoint in fees. A prober's first probe of an endpoint also pays a storage deposit of about 0.16 GNOT.
 
 ## Tests
 

@@ -51,7 +51,9 @@ type Endpoint struct {
 }
 
 var (
-	params      = score.DefaultParams()
+	// A probe stays fresh for 2000 blocks (about 2 hours on onyx-1), so a prober
+	// that runs once an hour can miss one run without its endpoints going stale.
+	params      = score.Params{MaxLag: 20, MaxAge: 2000}
 	endpoints   = avl.NewTree() // padded id -> *Endpoint
 	byURL       = avl.NewTree() // chainID + " " + url -> id
 	listerCount = avl.NewTree() // lister address -> int
