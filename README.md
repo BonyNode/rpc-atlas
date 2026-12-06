@@ -20,6 +20,29 @@ An open, on-chain registry of public Gno.land endpoints (RPC, websocket, gnoweb,
   - `ProbeTargets()` is the list probers work from.
 - **Page**: `Render("")` shows a table per chain. `Render("e/<id>")` shows each prober's latest observation of one endpoint. Both pages include transaction links.
 
+## Use it from your app
+
+One read-only HTTP request to any onyx-1 RPC node tells your app which endpoints are live. No key and no transaction are needed:
+
+```python
+import base64, json, urllib.parse, urllib.request
+
+REALM = "gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/rpcatlas"
+
+def qeval(expr, rpc="https://rpc.onyx.testnets.gno.land"):
+    data = urllib.parse.quote(base64.b64encode(f"{REALM}.{expr}".encode()).decode())
+    url = f'{rpc}/abci_query?path=%22vm/qeval%22&data={data}'
+    res = json.load(urllib.request.urlopen(url, timeout=10))["result"]["response"]["ResponseBase"]
+    return base64.b64decode(res["Data"]).decode()
+
+print(qeval('LiveEndpoints("onyx-1", "rpc")'))
+# (slice[("https://rpc.onyx.testnets.gno.land" string),("https://gno-onyx-rpc.bonynode.online" string)] []string)
+print(qeval("StatusOf(1)"))
+# ("live height=1659440 lag=0 latency=201ms probes=1/1" string)
+```
+
+From a shell: `gnokey query vm/qeval -remote https://rpc.onyx.testnets.gno.land:443 -data 'gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/rpcatlas.StatusOf(1)'`.
+
 ## Trust model
 
 - Probes are claims made by the addresses that sent them. The realm cannot check them. The per-prober table on each endpoint page lets readers see who said what, and when.
