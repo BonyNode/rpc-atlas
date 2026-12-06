@@ -1,6 +1,6 @@
-# Gno RPC Atlas
+# RPC Atlas
 
-An open, on-chain registry of public Gno endpoints (RPC, websocket, gnoweb, indexers) and their health, as measured by independent probers. Everything lives in a Gno realm: the list, the measurements and the verdicts. Wallets and apps can ask the realm which endpoints are live right now.
+An open, on-chain registry of public Gno.land endpoints (RPC, websocket, gnoweb, indexers) and their health, as measured by independent probers. Everything lives in a Gno realm: the list, the measurements and the verdicts. Wallets and apps can ask the realm which endpoints are live right now.
 
 ## How it works
 
@@ -40,10 +40,10 @@ An open, on-chain registry of public Gno endpoints (RPC, websocket, gnoweb, inde
 
 ```sh
 # measure only, send nothing
-python3 prober/atlas_prober.py --realm gno.land/r/<addr>/atlas --gnokey gnokey --dry-run
+python3 prober/atlas_prober.py --realm gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/rpcatlas --gnokey gnokey --dry-run
 
 # measure and report
-python3 prober/atlas_prober.py --realm gno.land/r/<addr>/atlas --gnokey gnokey \
+python3 prober/atlas_prober.py --realm gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/rpcatlas --gnokey gnokey \
   --home <gnokey home> --key <key name> --password-file <file>
 ```
 
@@ -54,15 +54,15 @@ Run it once an hour, for example from cron or a systemd timer. A probe stays fre
 The tests pass with Gno v1.8.0-rc.1 and v1.8.1-rc.1 tooling. onyx-1 runs v1.8.1-rc.1.
 
 ```sh
-gno test ./p/atlasscore ./r/atlas
+gno test ./p/atlasscore ./r/rpcatlas
 ```
 
 ## Deployment
 
-- Network: Gno testnet `onyx-1`.
-- Realm: `gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/atlas`, page: https://onyx.testnets.gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/atlas
+- Network: Gno.land testnet `onyx-1`.
+- Realm: `gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/rpcatlas`, page: https://onyx.testnets.gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/rpcatlas
 - Scoring package: `gno.land/p/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/atlasscore`.
-- Test copy, used during development: `gno.land/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/t1/atlas`.
+- Our prober runs once an hour from BonyNode infrastructure.
 
 ## License
 

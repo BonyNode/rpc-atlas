@@ -1,4 +1,4 @@
-package atlas
+package rpcatlas
 
 import (
 	"chain/runtime"
@@ -20,7 +20,7 @@ func Render(path string) string {
 	if strings.HasPrefix(path, "e/") {
 		id, err := strconv.Atoi(strings.TrimPrefix(path, "e/"))
 		if err != nil || endpoints.Get(idKey(id)) == nil {
-			return "# Gno RPC Atlas\n\nUnknown endpoint. [Back to the atlas](" + homeLink() + ")\n"
+			return "# RPC Atlas\n\nUnknown endpoint. [Back to the atlas](" + homeLink() + ")\n"
 		}
 		return renderEndpoint(mustGet(id))
 	}
@@ -31,7 +31,7 @@ func renderHome() string {
 	now := runtime.ChainHeight()
 	refs := references(now)
 	var b strings.Builder
-	b.WriteString("# Gno RPC Atlas\n\n")
+	b.WriteString("# RPC Atlas\n\n")
 	b.WriteString("An open, on-chain registry of public Gno endpoints and their health, ")
 	b.WriteString("as observed by independent probers. Anyone can list an endpoint; anyone can probe. ")
 	b.WriteString("Only fresh observations count (last ")
@@ -55,8 +55,8 @@ func renderHome() string {
 	})
 	sortStrings(chains)
 
-	b.WriteString(ufmt.Sprintf("**%d endpoints** on **%d chains**, observed by **%d probers** · chain height %d\n\n",
-		endpoints.Size(), len(chains), len(probers), now))
+	b.WriteString(ufmt.Sprintf("**%s** on **%s**, observed by **%s** · chain height %d\n\n",
+		plural(endpoints.Size(), "endpoint"), plural(len(chains), "chain"), plural(len(probers), "prober"), now))
 
 	if len(chains) == 0 {
 		b.WriteString("_No endpoints listed yet._\n\n")
@@ -177,10 +177,19 @@ func statusCell(s score.Status) string {
 }
 
 func lagCell(r score.Result) string {
-	if r.Status != score.StatusLive && r.Status != score.StatusLagging {
+	// No height (gnoweb, or an indexer that does not report one) means no lag.
+	if (r.Status != score.StatusLive && r.Status != score.StatusLagging) || r.Height <= 0 {
 		return "—"
 	}
 	return strconv.FormatInt(r.Lag, 10)
+}
+
+// plural formats a count with its noun: "1 prober", "2 probers".
+func plural(n int, noun string) string {
+	if n == 1 {
+		return "1 " + noun
+	}
+	return strconv.Itoa(n) + " " + noun + "s"
 }
 
 func latencyCell(r score.Result) string {

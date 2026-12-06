@@ -1,4 +1,4 @@
-package atlas
+package rpcatlas
 
 import (
 	"strconv"
@@ -227,14 +227,15 @@ func TestRender(cur realm, t *testing.T) {
 	uassert.True(t, strings.Contains(out, "🟢 live"), out)
 	uassert.True(t, strings.Contains(out, "55 ms"), out)
 	uassert.True(t, strings.Contains(out, "Reference height: 9000"), out)
+	uassert.True(t, strings.Contains(out, "**1 endpoint** on **1 chain**, observed by **1 prober**"), out)
 	uassert.False(t, strings.Contains(out, "Example | *bold*"), "label must be escaped in a table cell")
 	uassert.False(t, strings.Contains(out, "✅"+" |"), "unknown lister must not get the validator badge")
 
 	detail := Render("e/" + strconv.Itoa(id))
 	uassert.True(t, strings.Contains(detail, "# Endpoint #1"), detail)
 	uassert.True(t, strings.Contains(detail, "| yes | 9000 | 55 ms |"), detail)
-	uassert.True(t, strings.Contains(out, "(/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/atlas:e/1)"), "endpoint link must name the realm path")
-	uassert.True(t, strings.Contains(out, "(/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/atlas$help&func=Register&"), "tx link must name the realm path")
+	uassert.True(t, strings.Contains(out, "(/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/rpcatlas:e/1)"), "endpoint link must name the realm path")
+	uassert.True(t, strings.Contains(out, "(/r/g1e8vfg5h2z2s4ejgycjgwpymgjhjcskm8rzzxgw/rpcatlas$help&func=Register&"), "tx link must name the realm path")
 	uassert.True(t, strings.Contains(out, "url=https%3A%2F%2F"), "tx link arguments must be url-encoded")
 	uassert.True(t, strings.Contains(Render("e/999"), "Unknown endpoint"))
 	uassert.True(t, strings.Contains(Render("e/abc"), "Unknown endpoint"))

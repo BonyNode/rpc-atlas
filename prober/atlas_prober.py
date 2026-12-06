@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gno RPC Atlas prober.
+"""RPC Atlas prober.
 
 Reads the endpoint list from the Atlas realm (ProbeTargets), measures each
 endpoint once, and reports the results on-chain with one ProbeBatch call per
@@ -13,7 +13,7 @@ gnokey binary, so this script never touches private keys.
   indexer  POST GraphQL { latestBlockHeight }: height if present, else ok on 200
 
 Usage:
-  atlas_prober.py --realm gno.land/r/<addr>/atlas --key <name> \
+  atlas_prober.py --realm gno.land/r/<addr>/rpcatlas --key <name> \
       --home <gnokey home> --password-file <file> [--dry-run]
 """
 
@@ -34,7 +34,7 @@ import urllib.request
 TIMEOUT_S = 10
 MAX_LATENCY_MS = 120000  # realm limit
 BATCH_MAX = 50  # realm limit
-USER_AGENT = "gno-rpc-atlas-prober/0.1"
+USER_AGENT = "rpc-atlas-prober/0.1"
 
 
 def now_ms():
@@ -189,7 +189,7 @@ def send_batch(a, entries):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--realm", required=True, help="e.g. gno.land/r/<addr>/atlas")
+    p.add_argument("--realm", required=True, help="e.g. gno.land/r/<addr>/rpcatlas")
     p.add_argument("--remote", default="https://rpc.onyx.testnets.gno.land:443")
     p.add_argument("--chain-id", default="onyx-1", help="chain the transactions are sent to")
     p.add_argument("--gnokey", default="gnokey")

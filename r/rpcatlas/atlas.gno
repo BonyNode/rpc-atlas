@@ -1,4 +1,4 @@
-// Package atlas is Gno RPC Atlas: an open, on-chain registry of public Gno
+// Package rpcatlas is RPC Atlas: an open, on-chain registry of public Gno
 // endpoints (RPC, websocket, gnoweb, indexers) and their health as observed
 // by independent probers.
 //
@@ -10,7 +10,7 @@
 //   - The verdict (live / lagging / down / stale / unknown) is computed by the
 //     pure package atlasscore from fresh probes only, against a per-chain
 //     reference height (the median of the endpoints that answer).
-package atlas
+package rpcatlas
 
 import (
 	"chain/runtime"
